@@ -1,0 +1,424 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PULSE — Home Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6c7d165b3e073467===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C8F560',
+        'on-primary': '#151F00',
+        'primary-container': '#263500',
+        'on-primary-container': '#C5F25E',
+        'surface': '#0E0E10',
+        'on-surface': '#F4F4F5',
+        'on-surface-variant': '#A1A1AA',
+        'surface-container-low': '#141417',
+        'surface-container': '#18181B',
+        'surface-container-high': '#222226',
+        'surface-container-highest': '#27272A',
+        'outline': '#3F3F46',
+        'outline-variant': '#27272A',
+        'warning': '#F59E0B',
+        'on-warning': '#1C1400',
+        'error': '#F87171',
+        'on-error': '#410002',
+        'success': '#C8F560',
+        'on-success': '#151F00',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Chivo Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '24px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-xl': ['36px', { lineHeight: '40px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'mono-xl-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['16px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen bg-surface text-on-surface flex flex-col lg:flex-row">
+
+    <!-- Desktop Left Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-60 lg:shrink-0 lg:sticky lg:top-0 lg:min-h-screen bg-surface-container-low border-r border-outline-variant p-gutter-xl justify-between">
+      <div class="flex flex-col gap-section">
+        <a href="../home-dashboard/HomeDashboard.html" class="flex items-center gap-gutter-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+          <span class="font-display text-headline-lg text-on-surface tracking-tight" data-design-text-token="headline-lg">PULSE</span>
+        </a>
+        <nav aria-label="Primary" class="flex flex-col gap-gutter-xs">
+          <a href="../home-dashboard/HomeDashboard.html" class="flex items-center gap-gutter-md px-gutter-lg py-gutter-md rounded-lg bg-surface-container-high text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="../active-workout/ActiveWorkout.html" class="flex items-center gap-gutter-md px-gutter-lg py-gutter-md rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md">fitness_center</span>
+            <span data-design-text-token="label-lg">Workout</span>
+          </a>
+          <a href="../meal-builder/MealMacroBuilder.html" class="flex items-center gap-gutter-md px-gutter-lg py-gutter-md rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md">restaurant</span>
+            <span data-design-text-token="label-lg">Nutrition</span>
+          </a>
+          <a href="../progress-analytics/ProgressAnalytics.html" class="flex items-center gap-gutter-md px-gutter-lg py-gutter-md rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md">trending_up</span>
+            <span data-design-text-token="label-lg">Progress</span>
+          </a>
+          <a href="../utility-tools/UtilityTools.html" class="flex items-center gap-gutter-md px-gutter-lg py-gutter-md rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md">calculate</span>
+            <span data-design-text-token="label-lg">Tools</span>
+          </a>
+        </nav>
+      </div>
+      <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Phase · Week 6</span>
+        <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">Lean Bulk +300 kcal</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col pb-24 lg:pb-gutter-xl">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant px-page-margin lg:px-section py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-2 h-2 rounded-full bg-primary lg:hidden"></span>
+          <span class="font-display text-headline-sm text-on-surface lg:hidden" data-design-text-token="headline-sm">PULSE</span>
+          <span class="hidden lg:inline font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Monday · Dec 28</span>
+        </div>
+        <button id="cmd-open-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open command search" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md">search</span>
+          <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Ctrl+K</span>
+        </button>
+      </header>
+
+      <!-- Bento Dashboard Grid -->
+      <main class="px-page-margin lg:px-section pt-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-xl">
+        <div class="flex items-end justify-between gap-gutter-md">
+          <div>
+            <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Good afternoon, Alex</p>
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">Today&#39;s Pulse</h1>
+          </div>
+          <a href="../muscle-recovery/MuscleRecoveryExplorer.html" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="w-2 h-2 rounded-full bg-primary"></span>
+            <span data-design-text-token="label-sm">4 Muscles Ready</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- 1. Daily Readiness Slider (Top compact card) -->
+          <section class="lg:col-span-12 rounded-xl bg-surface-container border border-outline-variant p-gutter-xl flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Daily Readiness</span>
+                <span id="readiness-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Dialed In · RPE 9</span>
+              </div>
+              <p id="readiness-rec" class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">CNS prime for heavy top sets. Aim for +2.5 kg progression on Incline Press.</p>
+            </div>
+            <div class="flex flex-col gap-gutter-sm sm:min-w-72">
+              <div class="grid grid-cols-3 gap-gutter-xs bg-surface-container-low p-gutter-xs rounded-full border border-outline-variant" role="radiogroup" aria-label="Daily Readiness">
+                <button type="button" data-readiness="1" class="readiness-btn px-gutter-sm py-gutter-sm rounded-full font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Low Energy</button>
+                <button type="button" data-readiness="2" class="readiness-btn px-gutter-sm py-gutter-sm rounded-full font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Solid</button>
+                <button type="button" data-readiness="3" class="readiness-btn px-gutter-sm py-gutter-sm rounded-full font-label text-label-sm bg-primary text-on-primary transition-colors duration-state-change">Dialed In</button>
+              </div>
+              <input id="readiness-slider" type="range" min="1" max="3" step="1" value="3" aria-label="Daily readiness level" class="w-full accent-primary bg-surface-container-highest rounded-full h-1.5 cursor-pointer">
+            </div>
+          </section>
+
+          <!-- 2. Today's Workout Hero Card -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-7 rounded-xl bg-surface-container border border-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Today&#39;s Split</span>
+                <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">Day 14 · Cycle 2</span>
+              </div>
+              <div>
+                <h2 class="font-display text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Push Day</h2>
+                <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">Chest, Shoulders, Triceps</p>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-md pt-gutter-sm">
+                <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Est. Time</span>
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">55 min</span>
+                </div>
+                <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Exercises</span>
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">6</span>
+                </div>
+                <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Target Vol</span>
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">18 sets</span>
+                </div>
+              </div>
+            </div>
+            <footer class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md">
+              <a href="../active-workout/ActiveWorkout.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+                <span data-design-text-token="label-lg">Start Session</span>
+              </a>
+              <a href="../muscle-recovery/MuscleRecoveryExplorer.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-highest transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Body Map</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- 3. Daily Macro Ring Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 rounded-xl bg-surface-container border border-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Daily Macros</h2>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Bulking target · 3,150 kcal</p>
+              </div>
+              <a href="../meal-builder/MealMacroBuilder.html" class="font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">Log meal</a>
+            </header>
+
+            <div class="flex items-center gap-gutter-xl">
+              <!-- SVG Radial Progress Ring -->
+              <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
+                <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90" aria-hidden="true">
+                  <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="10" class="text-surface-container-highest"></circle>
+                  <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="58.05" class="text-primary"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">2,460</span>
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">kcal</span>
+                </div>
+              </div>
+
+              <!-- Macro Breakdown -->
+              <div class="flex-1 flex flex-col gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Protein</span>
+                    <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">174 / 195g</span>
+                  </div>
+                  <div class="h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+                    <div class="h-full rounded-full bg-primary" style="width: 89%;"></div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Carbs</span>
+                    <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">285 / 370g</span>
+                  </div>
+                  <div class="h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+                    <div class="h-full rounded-full bg-on-surface" style="width: 77%;"></div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Fats</span>
+                    <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">68 / 85g</span>
+                  </div>
+                  <div class="h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+                    <div class="h-full rounded-full bg-on-surface-variant" style="width: 80%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Quick Recovery & Streak Card -->
+          <a href="../muscle-recovery/MuscleRecoveryExplorer.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="lg:col-span-12 rounded-xl bg-surface-container border border-outline-variant p-gutter-xl flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-xl hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Weekly Streak &amp; Recovery</span>
+                <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">14d streak</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface">
+                  <span class="w-2 h-2 rounded-full bg-primary"></span>
+                  <span>Chest &amp; Tri · Fresh</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface">
+                  <span class="w-2 h-2 rounded-full bg-warning"></span>
+                  <span>Quads · 68%</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface">
+                  <span class="w-2 h-2 rounded-full bg-error"></span>
+                  <span>Lower Back · Fatigued</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Mini Sparkline Chart -->
+            <div class="flex items-center gap-gutter-lg shrink-0">
+              <svg viewBox="0 0 180 48" class="w-44 h-12" aria-label="7-day training consistency sparkline">
+                <polyline fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-primary" points="6,38 34,30 62,34 90,20 118,24 146,12 174,8"></polyline>
+                <circle cx="174" cy="8" r="4" class="fill-primary"></circle>
+              </svg>
+              <div class="flex flex-col items-end">
+                <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">6 / 6</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sessions</span>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav aria-label="Mobile Navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-surface-container-low border-t border-outline-variant px-gutter-sm py-gutter-sm">
+      <div class="grid grid-cols-5 gap-gutter-xs">
+        <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-primary">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../active-workout/ActiveWorkout.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md">fitness_center</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Workout</span>
+        </a>
+        <a href="../meal-builder/MealMacroBuilder.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md">restaurant</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Nutrition</span>
+        </a>
+        <a href="../progress-analytics/ProgressAnalytics.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md">trending_up</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Progress</span>
+        </a>
+        <a href="../utility-tools/UtilityTools.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md">calculate</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Tools</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- Command Search Modal (Ctrl+K) -->
+  <div id="cmd-modal" hidden class="fixed inset-0 z-50 bg-surface/80 flex items-start justify-center p-gutter-lg pt-20">
+    <div class="w-full max-w-md rounded-xl bg-surface-container border border-outline p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+        <span class="material-symbols-outlined text-on-surface-variant">search</span>
+        <input id="cmd-input" type="text" placeholder="Jump to screen, exercise, or calculator..." class="flex-1 bg-transparent border-none text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:ring-0 p-0">
+        <button id="cmd-close-btn" type="button" class="font-mono text-mono-sm text-on-surface-variant px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high">Esc</button>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <a href="../active-workout/ActiveWorkout.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md hover:bg-surface-container-high text-on-surface font-label text-label-lg">
+          <span>Start Push Day Session</span>
+          <span class="font-mono text-mono-sm text-primary">Workout</span>
+        </a>
+        <a href="../muscle-recovery/MuscleRecoveryExplorer.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md hover:bg-surface-container-high text-on-surface font-label text-label-lg">
+          <span>Muscle Recovery Map</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant">Explorer</span>
+        </a>
+        <a href="../meal-builder/MealMacroBuilder.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md hover:bg-surface-container-high text-on-surface font-label text-label-lg">
+          <span>Visual Meal &amp; Macro Builder</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant">Nutrition</span>
+        </a>
+        <a href="../utility-tools/UtilityTools.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-md hover:bg-surface-container-high text-on-surface font-label text-label-lg">
+          <span>1RM &amp; Plate Calculator</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant">Tools</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const readinessMap = {
+        1: { badge: 'Low Energy · RPE 6.5', rec: 'Swap top sets for controlled tempo work (-10% load) and prioritize recovery.' },
+        2: { badge: 'Solid · RPE 8', rec: 'Stick to prescribed working weights and hit clean 8–10 rep targets.' },
+        3: { badge: 'Dialed In · RPE 9', rec: 'CNS prime for heavy top sets. Aim for +2.5 kg progression on Incline Press.' }
+      };
+      const slider = document.getElementById('readiness-slider');
+      const badge = document.getElementById('readiness-badge');
+      const rec = document.getElementById('readiness-rec');
+      const btns = document.querySelectorAll('.readiness-btn');
+
+      function setReadiness(val) {
+        const state = readinessMap[val] || readinessMap[3];
+        slider.value = val;
+        badge.textContent = state.badge;
+        rec.textContent = state.rec;
+        btns.forEach(btn => {
+          const active = btn.dataset.readiness === String(val);
+          btn.className = active
+            ? 'readiness-btn px-gutter-md py-gutter-sm rounded-full font-label text-label-sm bg-primary text-on-primary transition-colors duration-state-change'
+            : 'readiness-btn px-gutter-md py-gutter-sm rounded-full font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change';
+        });
+      }
+      btns.forEach(btn => btn.addEventListener('click', () => setReadiness(btn.dataset.readiness)));
+      slider.addEventListener('input', () => setReadiness(slider.value));
+
+      const modal = document.getElementById('cmd-modal');
+      const openBtn = document.getElementById('cmd-open-btn');
+      const closeBtn = document.getElementById('cmd-close-btn');
+      const input = document.getElementById('cmd-input');
+      function openModal() { modal.hidden = false; input.focus(); }
+      function closeModal() { modal.hidden = true; }
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openModal(); }
+        if (e.key === 'Escape' && !modal.hidden) closeModal();
+      });
+    })();
+  </script>
+
+
+</body></html>
